@@ -7,7 +7,7 @@ using Venue.Features.V1.Atendees.DTO;
 
 namespace Venue.Features.V1.Atendees
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [ApiController]
     public class AtendeeController : ControllerBase
     {
