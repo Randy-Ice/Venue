@@ -2,7 +2,7 @@
 
 namespace Venue.Features.V1.Atendees.DTO
 {
-    public class AddAtendeeDTO
+    public class CreateAtendeeDTO
     {
         [Required]
         public string FirstName { get; set; }
