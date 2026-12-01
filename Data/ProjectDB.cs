@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Venue.Features.V1.Atendees;
 
 namespace Venue.Data
 {
@@ -8,5 +9,6 @@ namespace Venue.Data
         {
 
         }
+        public DbSet<Atendee> Atendees { get; set; }
     }
 }
