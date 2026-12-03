@@ -11,7 +11,7 @@ namespace Venue.Features.V1.Events.DTO
         public string Name { get; set; }
         public string Description { get; set; }
         public string Location { get; set; }//prob best to make into 1->many location table in future
-        public DateTime Date { get; set; }
+        public DateOnly Date { get; set; }
         [Required]
         [Precision(6, 2)]//max 9999.99
         public Decimal Price { get; set; }

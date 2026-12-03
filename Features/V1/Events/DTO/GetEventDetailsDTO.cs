@@ -7,7 +7,7 @@
         public string Name { get; set; }
         public string Description { get; set; }
         public string Location { get; set; }//prob best to make into 1->many location table in future
-        public DateTime Date { get; set; }
+        public DateOnly Date { get; set; }
 
         public Decimal Price { get; set; }
         public TimeOnly StartTime { get; set; }
