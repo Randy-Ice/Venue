@@ -48,6 +48,30 @@ namespace Venue.Migrations.ProjectDBMigrations
                     b.ToTable("Artists");
                 });
 
+            modelBuilder.Entity("Venue.Features.V1.AtendeeRegistrations.AttendeeRegistration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AtendeeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("RegistrationDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AtendeeId");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("AttendeeRegistrations");
+                });
+
             modelBuilder.Entity("Venue.Features.V1.Atendees.Atendee", b =>
                 {
                     b.Property<Guid>("Id")
@@ -131,6 +155,25 @@ namespace Venue.Migrations.ProjectDBMigrations
                     b.HasIndex("Name");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("Venue.Features.V1.AtendeeRegistrations.AttendeeRegistration", b =>
+                {
+                    b.HasOne("Venue.Features.V1.Atendees.Atendee", "Atendee")
+                        .WithMany()
+                        .HasForeignKey("AtendeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Venue.Features.V1.Events.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Atendee");
+
+                    b.Navigation("Event");
                 });
 #pragma warning restore 612, 618
         }
