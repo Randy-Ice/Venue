@@ -22,6 +22,33 @@ namespace Venue.Migrations.ProjectDBMigrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Venue.Features.V1.ArtistRegistrations.ArtistRegistration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ArtistId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("RegistrationDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArtistId");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("ArtistRegistrations");
+                });
+
             modelBuilder.Entity("Venue.Features.V1.Artists.Artist", b =>
                 {
                     b.Property<Guid>("Id")
@@ -155,6 +182,25 @@ namespace Venue.Migrations.ProjectDBMigrations
                     b.HasIndex("Name");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("Venue.Features.V1.ArtistRegistrations.ArtistRegistration", b =>
+                {
+                    b.HasOne("Venue.Features.V1.Artists.Artist", "Artist")
+                        .WithMany()
+                        .HasForeignKey("ArtistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Venue.Features.V1.Events.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Artist");
+
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("Venue.Features.V1.AtendeeRegistrations.AttendeeRegistration", b =>
